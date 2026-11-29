@@ -174,7 +174,7 @@ struct BrowserTabBatchMenu: View {
     ) -> some View {
         let batch = browser.filingInNewFolder(request, in: placement, isGroup: isGroup)
         return Button(title, systemImage: systemImage) {
-            guard let made = actions.folderMade(by: batch, in: placement, for: request),
+            guard let made = actions.makeFolder(with: batch, in: placement, for: request),
                 let space = browser.spaceModel(request.spaceID)
             else { return }
             sidebarInteraction.beginRenaming(folder: made, in: space)

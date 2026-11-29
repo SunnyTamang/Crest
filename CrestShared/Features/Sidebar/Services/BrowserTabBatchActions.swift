@@ -51,8 +51,8 @@ struct BrowserTabBatchActions {
     /// an action the core refuses leaves the section as the person had it.
     /// Answers nil when the core refused the action, or when the Space can no
     /// longer be read to tell the folder it made from the ones already there.
-    func folderMade(
-        by batch: BrowserTabBatch, in placement: TabPlacement, for request: BrowserCapturedSelection
+    func makeFolder(
+        with batch: BrowserTabBatch, in placement: TabPlacement, for request: BrowserCapturedSelection
     ) -> UUID? {
         let before = Set(browser.spaceModel(request.spaceID)?.folders.models.map(\.id) ?? [])
         guard perform(batch, for: request), let space = browser.spaceModel(request.spaceID),
